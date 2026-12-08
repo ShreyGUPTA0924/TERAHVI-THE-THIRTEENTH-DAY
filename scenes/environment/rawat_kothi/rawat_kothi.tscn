@@ -1,0 +1,140 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/rawat_kothi_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/environment/rawat_kothi_builder.gd" id="2_builder"]
+[ext_resource type="Script" path="res://scripts/environment/november_atmosphere.gd" id="3_atmo"]
+[ext_resource type="PackedScene" path="res://scenes/player/player_bodycam.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/main/pause_menu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory/inventory_ui.tscn" id="6_inv"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ledger/house_ledger_ui.tscn" id="7_ledger"]
+[ext_resource type="PackedScene" path="res://scenes/ui/nagra/nagra_analyzer_ui.tscn" id="8_nagra"]
+[ext_resource type="PackedScene" path="res://scenes/ui/main/dehleez_prompt_ui.tscn" id="9_dehleez"]
+
+[sub_resource type="Environment" id="Env_RawatKothi"]
+background_mode = 1
+background_color = Color(0.24, 0.28, 0.35, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.24, 0.27, 0.33, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.34, 0.38, 0.44, 1)
+fog_density = 0.018
+
+[node name="RawatKothi" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_RawatKothi")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.848, -0.20, 0.49, 0, 0.927, 0.375, -0.53, -0.318, 0.786, 0, 12, 0)
+light_color = Color(0.95, 0.84, 0.68, 1)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="NovemberAtmosphere" type="Node" parent="."]
+script = ExtResource("3_atmo")
+world_env_path = NodePath("../WorldEnvironment")
+sun_light_path = NodePath("../SunLight")
+
+[node name="KothiBuilder" type="Node3D" parent="."]
+script = ExtResource("2_builder")
+
+[node name="PlayerBodycam" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 7.2)
+
+[node name="HUD" type="CanvasLayer" parent="." groups=["kothi_hud"]]
+layer = 4
+
+[node name="TopInfoLabel" type="Label" parent="HUD"]
+offset_left = 18.0
+offset_top = 12.0
+offset_right = 1160.0
+offset_bottom = 36.0
+modulate = Color(0.92, 0.9, 0.85, 0.85)
+text = "Day 1 · AFTERNOON · Entrance & Dehleez"
+
+[node name="ReticleDot" type="ColorRect" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.96, 0.94, 0.88, 0.35)
+
+[node name="PromptLabel" type="Label" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = 24.0
+offset_right = 190.0
+offset_bottom = 50.0
+horizontal_alignment = 1
+text = "[E] Interact"
+
+[node name="InspectPanel" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -175.0
+offset_right = 260.0
+offset_bottom = -85.0
+
+[node name="VBox" type="VBoxContainer" parent="HUD/InspectPanel"]
+
+[node name="TitleLabel" type="Label" parent="HUD/InspectPanel/VBox"]
+text = "Item"
+
+[node name="NoteLabel" type="Label" parent="HUD/InspectPanel/VBox"]
+autowrap_mode = 2
+text = "Note"
+
+[node name="SubtitlePanel" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -70.0
+offset_right = 360.0
+offset_bottom = -20.0
+
+[node name="SubtitleLabel" type="Label" parent="HUD/SubtitlePanel"]
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+text = ""
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="PauseMenu" parent="UI" instance=ExtResource("5_pause")]
+layout_mode = 3
+
+[node name="InventoryUI" parent="UI" instance=ExtResource("6_inv")]
+layout_mode = 3
+
+[node name="HouseLedgerUI" parent="UI" instance=ExtResource("7_ledger")]
+layout_mode = 3
+
+[node name="NagraAnalyzerUI" parent="UI" instance=ExtResource("8_nagra")]
+layout_mode = 3
+
+[node name="DehleezPromptUI" parent="UI" instance=ExtResource("9_dehleez")]
+layout_mode = 3

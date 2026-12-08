@@ -1,0 +1,221 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_bodycam.gd" id="1_player"]
+[ext_resource type="Shader" path="res://scripts/player/bodycam_optics.gdshader" id="2_optics"]
+[ext_resource type="Shader" path="res://scripts/player/camcorder_overlay.gdshader" id="3_cam"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_Player"]
+radius = 0.28
+height = 1.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_Sweater"]
+albedo_color = Color(0.24, 0.26, 0.29, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Trousers"]
+albedo_color = Color(0.13, 0.13, 0.15, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Mat_Boots"]
+albedo_color = Color(0.16, 0.11, 0.08, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Mat_Skin"]
+albedo_color = Color(0.66, 0.47, 0.36, 1)
+roughness = 0.68
+
+[sub_resource type="StandardMaterial3D" id="Mat_Brass"]
+albedo_color = Color(0.75, 0.58, 0.25, 1)
+metallic = 0.82
+roughness = 0.34
+
+[sub_resource type="StandardMaterial3D" id="Mat_Device"]
+albedo_color = Color(0.12, 0.12, 0.13, 1)
+metallic = 0.3
+roughness = 0.48
+
+[sub_resource type="BoxMesh" id="Mesh_Torso"]
+size = Vector3(0.36, 0.54, 0.20)
+
+[sub_resource type="BoxMesh" id="Mesh_Head"]
+size = Vector3(0.19, 0.23, 0.21)
+
+[sub_resource type="BoxMesh" id="Mesh_Leg"]
+size = Vector3(0.12, 0.66, 0.13)
+
+[sub_resource type="BoxMesh" id="Mesh_Foot"]
+size = Vector3(0.11, 0.09, 0.24)
+
+[sub_resource type="BoxMesh" id="Mesh_Arm"]
+size = Vector3(0.09, 0.42, 0.09)
+
+[sub_resource type="BoxMesh" id="Mesh_Hand"]
+size = Vector3(0.08, 0.10, 0.09)
+
+[sub_resource type="CylinderMesh" id="Mesh_Lantern"]
+top_radius = 0.05
+bottom_radius = 0.06
+height = 0.16
+
+[sub_resource type="BoxMesh" id="Mesh_CamProp"]
+size = Vector3(0.09, 0.09, 0.15)
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_Optics"]
+shader = ExtResource("2_optics")
+shader_parameter/distortion_amount = 1.0
+shader_parameter/chromatic_amount = 0.0012
+shader_parameter/vignette_strength = 0.24
+shader_parameter/grain_strength = 0.016
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_Camcorder"]
+shader = ExtResource("3_cam")
+shader_parameter/night_vision_enabled = false
+shader_parameter/scanline_strength = 0.08
+
+[node name="PlayerBodycam" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("Shape_Player")
+
+[node name="BodyRig" type="Node3D" parent="."]
+
+[node name="Torso" type="MeshInstance3D" parent="BodyRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09, 0.04)
+material_override = SubResource("Mat_Sweater")
+mesh = SubResource("Mesh_Torso")
+
+[node name="HeadProxy" type="MeshInstance3D" parent="BodyRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.54, 0.05)
+layers = 2
+material_override = SubResource("Mat_Skin")
+mesh = SubResource("Mesh_Head")
+
+[node name="LeftLeg" type="MeshInstance3D" parent="BodyRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.45, 0.02)
+material_override = SubResource("Mat_Trousers")
+mesh = SubResource("Mesh_Leg")
+
+[node name="LeftFoot" type="MeshInstance3D" parent="BodyRig/LeftLeg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, -0.05)
+material_override = SubResource("Mat_Boots")
+mesh = SubResource("Mesh_Foot")
+
+[node name="RightLeg" type="MeshInstance3D" parent="BodyRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.45, 0.02)
+material_override = SubResource("Mat_Trousers")
+mesh = SubResource("Mesh_Leg")
+
+[node name="RightFoot" type="MeshInstance3D" parent="BodyRig/RightLeg"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, -0.05)
+material_override = SubResource("Mat_Boots")
+mesh = SubResource("Mesh_Foot")
+
+[node name="LeftArm" type="MeshInstance3D" parent="BodyRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23, 1.08, -0.04)
+material_override = SubResource("Mat_Sweater")
+mesh = SubResource("Mesh_Arm")
+
+[node name="LeftHand" type="MeshInstance3D" parent="BodyRig/LeftArm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, -0.02)
+material_override = SubResource("Mat_Skin")
+mesh = SubResource("Mesh_Hand")
+
+[node name="RightArm" type="MeshInstance3D" parent="BodyRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23, 1.08, -0.08)
+material_override = SubResource("Mat_Sweater")
+mesh = SubResource("Mesh_Arm")
+
+[node name="RightHand" type="MeshInstance3D" parent="BodyRig/RightArm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, -0.02)
+material_override = SubResource("Mat_Skin")
+mesh = SubResource("Mesh_Hand")
+
+[node name="HeadPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.50, -0.08)
+
+[node name="CameraOffset" type="Node3D" parent="HeadPivot"]
+
+[node name="Camera3D" type="Camera3D" parent="HeadPivot/CameraOffset"]
+cull_mask = 1048573
+fov = 84.0
+near = 0.04
+
+[node name="InteractionRayCast3D" type="RayCast3D" parent="HeadPivot/CameraOffset/Camera3D"]
+target_position = Vector3(0, 0, -2.2)
+
+[node name="InspectAnchor" type="Node3D" parent="HeadPivot/CameraOffset/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, -0.45)
+
+[node name="LanternProp" type="MeshInstance3D" parent="HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, -0.22, -0.32)
+material_override = SubResource("Mat_Brass")
+mesh = SubResource("Mesh_Lantern")
+
+[node name="CamcorderProp" type="MeshInstance3D" parent="HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20, -0.14, -0.27)
+visible = false
+material_override = SubResource("Mat_Device")
+mesh = SubResource("Mesh_CamProp")
+
+[node name="RecorderProp" type="MeshInstance3D" parent="HeadPivot"]
+transform = Transform3D(0.9, 0, 0, 0, 0.4, 0, 0, 0, 1.1, 0.19, -0.20, -0.30)
+visible = false
+material_override = SubResource("Mat_Device")
+mesh = SubResource("Mesh_CamProp")
+
+[node name="LanternLight" type="OmniLight3D" parent="HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, -0.18, -0.36)
+light_color = Color(1, 0.72, 0.4, 1)
+light_energy = 1.25
+omni_range = 6.5
+
+[node name="Flashlight" type="SpotLight3D" parent="HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, -0.18, -0.35)
+light_color = Color(1, 0.84, 0.6, 1)
+light_energy = 1.5
+shadow_enabled = true
+spot_range = 10.5
+spot_angle = 48.0
+
+[node name="IRLight" type="SpotLight3D" parent="HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20, -0.12, -0.24)
+visible = false
+light_color = Color(0.65, 1, 0.72, 1)
+light_energy = 2.0
+spot_range = 13.0
+spot_angle = 44.0
+
+[node name="FootstepPlayer3D" type="AudioStreamPlayer3D" parent="."]
+bus = &"Effects"
+unit_size = 3.0
+max_db = -4.0
+
+[node name="OpticsLayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="BodycamOpticsRect" type="ColorRect" parent="OpticsLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+material = SubResource("ShaderMat_Optics")
+
+[node name="CamcorderLayer" type="CanvasLayer" parent="."]
+layer = 3
+visible = false
+
+[node name="CamcorderShaderRect" type="ColorRect" parent="CamcorderLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+material = SubResource("ShaderMat_Camcorder")
+
+[node name="CamOSD" type="Label" parent="CamcorderLayer"]
+offset_left = 36.0
+offset_top = 34.0
+offset_right = 620.0
+offset_bottom = 70.0
+text = "REC  ●   2003-11-16   16:48:12   MINIDV   BATT 88%   [N] IR NIGHT VISION"
