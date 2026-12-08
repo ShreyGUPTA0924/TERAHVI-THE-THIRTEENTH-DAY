@@ -61,3 +61,21 @@ All exposed in Pause/Options and live-tested in `camera_poc.tscn`:
 - **Field of View:** `75° – 95°` (`84°` default).
 - **Mouse Sensitivity & Invert Y.**
 - **High-Contrast Subtitles & Speaker Tags:** Mandatory for every audio cue and whispered line.
+
+---
+
+## 6. Subtle Clue Interaction Style (Non-Negotiable)
+- **Tiny Reticle Feedback:** A `2–3 px` low-opacity dot at screen center that gently lifts in opacity when hovering over an interactable within `2.2m`.
+- **Minimal Interaction Prompt:** A restrained, muted single-line prompt (`[E] Inspect`, `[E] Open`, `[E] Pick up`) tucked subtly beneath the reticle—never giant floating banners.
+- **Very Slight Hover Indication:** At most a subtle material/specularity nudge (`+0.04` roughness sheen or slight reticle ring), **never** permanent object outlines, bright yellow edges, or glowing clue markers.
+- **Natural Environmental Discovery:** Clues sit plausibly inside drawers, cupboards, photo albums, registers, and household spaces.
+
+---
+
+## 7. Complete First-Person Conventions
+- **Movement & Controls:** Walk, sprint, crouch, mouse-look, body inertia, and full visible body/hands/legs with grounded shadows and mirror reflections.
+- **Inventory & Evidence Collection:** Physicalized collection of household items, keys, letters, medical slips, ration cards, photographs, and Nagra reels, stored in the **House Ledger** without third-person menus or world-freezing cutscenes.
+- **Journal & Objectives:** Quiet handwritten entries and soft domestic objective notes inside the House Ledger (no GPS arrows or glowing markers).
+- **Handheld Recorder & Camcorder:** Equippable **2003 MiniDV Camcorder** (viewfinder + IR night vision) and portable **Nagra / cassette field recorder** for acoustic impulse tests and live room playback.
+- **Directional Audio & Subtitles:** Spatialized 3D audio emitters (`AudioStreamPlayer3D`) paired with toggleable high-contrast speaker-tagged subtitles.
+- **UI & Persistence:** Main Menu, Pause Menu, Settings & Accessibility, and Manual + Autosave Load Slots (`user://save_slot_X.json`).

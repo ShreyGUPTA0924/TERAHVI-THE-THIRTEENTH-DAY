@@ -44,6 +44,7 @@ REQUIRED_FILES = [
     "docs/PROJECT_RULES.md",
     "docs/PHASE_1_IMPLEMENTATION_PLAN.md",
     "docs/PHASE_0_COMPLETION_REPORT.md",
+    "docs/PRE_PHASE_1_AUDIT.md",
     "scenes/benchmarks/camera_poc.tscn",
     "scenes/benchmarks/graphics_benchmark.tscn",
     "scripts/benchmarks/graphics_benchmark_controller.gd",
@@ -60,8 +61,8 @@ def check_files() -> list[str]:
         if not p.exists() or p.stat().st_size == 0:
             errors.append(f"Missing or empty required file: {rel}")
     proj_text = (ROOT / "project.godot").read_text(encoding="utf-8")
-    if 'renderer/rendering_method="gl_compatibility"' not in proj_text:
-        errors.append("project.godot must lock gl_compatibility as the primary integrated-GPU baseline.")
+    if 'renderer/rendering_method="mobile"' not in proj_text or 'fallback_to_opengl3=true' not in proj_text:
+        errors.append("project.godot must preserve mobile primary renderer with fallback_to_opengl3=true.")
     return errors
 
 

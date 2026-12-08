@@ -28,13 +28,13 @@
 ## 2. Detailed Character Profiles
 
 ### 1. DEV / AARAV RAWAT — Protagonist (Age 27 in 2003)
-- **Biography:** Born 1976 to Mahendra & Sushila Rawat. Survived the Nov 1986 landslide at age 10 with head trauma and guilt-induced amnesia after locking Aarav in the lower storeroom during an argument. Raised as Devendra's son "Aarav." Discovered record contradictions at 18 (1994) and fled to Delhi, becoming an audio forensics engineer.
+- **Biography:** Born 1976 to Mahendra & Sushila Rawat. Survived the Nov 1986 landslide at age 10 with head trauma and guilt-induced amnesia after locking Aarav in the lower storeroom during an argument. Raised as Devendra's son "Aarav." Left for Delhi at 18 (1994) after fighting with Devendra over 1986 secrecy and emotional distance—still believing he was Aarav—and became an audio forensics engineer.
 - **Personality:** Guarded, analytical, emotionally distant, trusts waveforms and evidence more than human testimony.
 - **Voice Characteristics:** Measured, dry Delhi-inflected Hindi/English code-switching; flat when defensive, cracked and hurried when overwhelmed.
 - **Secrets:** Subconsciously remembers shutting the wooden door in 1986 (`"Maine darwaza band kar diya tha"`).
 - **Arc:** Rational outsider analyzing a corrupt family -> realizes he is both the victim of a 17-year lie and the child who shut the door.
 - **Appearances:** All chapters (Days 1–13, first-person).
-- **Knowledge of Truth:** Believes he is Aarav (Days 1–6); suspects a twin/brother or swap (Days 7–11); learns he is Dev (Day 12) and learns what happened behind the door (Day 13).
+- **Knowledge of Truth:** Believes he is Aarav in 1994 and through Days 1–6 (2003); suspects a forgotten twin/cousin or family swap across Days 7–11; discovers he is biologically Dev on Day 12 and remembers shutting the door in 1986 on Day 13.
 - **View of Supernatural:** Skeptical acoustic rationalist until Day 3 (`0.3s` pre-breath); thereafter terrified that sound retains memory.
 
 ---

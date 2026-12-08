@@ -8,9 +8,9 @@
 
 ---
 
-## 1. Primary Rendering Baseline
-- **Primary Baseline Renderer:** Godot 4.7.2 **`gl_compatibility` (OpenGL 3.3 / ANGLE)**.
-- **Rationale:** Vulkan/Forward+ must never be an exclusive launch requirement because older integrated GPUs (Intel UHD 620-class, older AMD Radeon integrated) frequently lack stable Vulkan 1.3 drivers. Every shader, material, particle, and mirror setup must work cleanly under `gl_compatibility`.
+## 1. Primary Renderer & Verified Compatibility Fallback
+- **Primary Renderer:** Godot 4.7.2 **`mobile` (Forward Mobile)**, preserved because isolated Iris Xe benchmarks (`119.27 FPS` avg, `79.33 FPS` min, `0` errors) confirm crisp PBR lighting and fast execution.
+- **Compatibility Fallback (`gl_compatibility`):** Enabled via `rendering/rendering_device/fallback_to_opengl3=true` and `--rendering-method gl_compatibility` (OpenGL 3.3 / ANGLE), verified error-free on Intel Iris Xe (`116.75 FPS` at 720p Low, `113.66 FPS` at 1080p Medium) so older Intel UHD 620 / AMD integrated GPUs launch reliably without requiring Vulkan 1.3 drivers. Every shader, material, particle, and mirror setup must work under **both** `mobile` and `gl_compatibility`.
 
 ---
 
@@ -53,5 +53,10 @@ Every preset must preserve realistic materials, readable lighting, household pro
 
 ---
 
-## 5. Measured Benchmark Results
-See `docs/HARDWARE_COMPATIBILITY_MATRIX.md` and `docs/PHASE_0_COMPLETION_REPORT.md` for live measured metrics from `scenes/benchmarks/graphics_benchmark.tscn` on `Intel(R) Iris(R) Xe Graphics`.
+## 5. Performance Validation Policy & Prototype Disclaimer
+- **Important Caveat:** The Phase 0 `~116–119 FPS` results (`camera_poc.tscn` and `graphics_benchmark.tscn`) are **isolated prototype benchmarks, NOT full-game performance predictions.** Full-game environments with detailed Kumaoni stone meshes, NPCs, foliage, and multiple rooms will carry higher GPU/CPU cost.
+- **Representative Phase 1 Benchmark Scenes (Required):**
+  1. **`Rawat Kothi Ground Floor & Aangan`:** Furnished dining hall, kitchen, courtyard, mist, multiple lights, baked `LightmapGI`, doors, and covered mirror.
+  2. **`Devgarh Approach & Winter Fog Test`:** Exterior stone street visibility, mist, drizzle particles, and occlusion culling transition.
+- **Mandatory Metrics:** Measure **average FPS**, **1% low FPS**, **frame times (avg/p95/max ms)**, **RAM usage**, and **rendering errors** under **both `mobile` (Primary) and `gl_compatibility` (Compatibility Fallback)**.
+- See `docs/HARDWARE_COMPATIBILITY_MATRIX.md` and `docs/PHASE_0_COMPLETION_REPORT.md` for Phase 0 prototype figures.
