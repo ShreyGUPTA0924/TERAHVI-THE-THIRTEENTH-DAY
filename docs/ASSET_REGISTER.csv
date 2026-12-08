@@ -1,0 +1,14 @@
+Asset_Name,Category,Source,File_Format,Licence,Commercial_Use_Allowed,Modifications_Required,Target_Resolution,Implementation_Status
+player_bodycam_rig,Prototype Scene,Internal Godot 4.7.2 Primitive Rig,.tscn / .gd,Internal Original,Yes,Replace primitive limbs with clothed arms/legs mesh in Phase 1-3,N/A,Phase 0 PoC Built
+bodycam_optics_shader,Shader,Internal GDScript Shader,.gdshader,Internal Original,Yes,Fine-tune curvature/grain presets per quality tier,Screen-space,Phase 0 PoC Built
+camcorder_nv_shader,Shader,Internal GDScript Shader,.gdshader,Internal Original,Yes,Add MiniDV date OSD & battery widget,Screen-space,Phase 0 PoC Built
+provisional_voice_pack,Audio - Voices,edge-tts + FFmpeg DSP (Devanagari/Hindi),.wav,Provisional AI Placeholder (Not Final Commercial VO),No (Replace or clear commercial VO licence before retail),Replace/re-record with human Hindi/Kumaoni actors before commercial launch,44.1kHz 16-bit,Phase 0 Samples Generated
+nagra_poc_4stem,Audio - Forensics,Python NumPy + FFmpeg + edge-tts,.wav,Internal / Provisional,Verify VO component; SFX procedural is Original,Author full Day 1-13 reels in Phase 2-5,44.1kHz 16-bit,Phase 0 4-Stem PoC Built
+kumaon_stone_wall_pbr,Texture - Environment,Poly Haven (Planned Phase 1),.png / .tres,CC0,Yes,Adjust wetness roughness map for November cold,1024x1024 (Low) / 2048x2048 (Med),Planned Phase 1
+kumaon_slate_roof_pbr,Texture - Environment,Poly Haven (Planned Phase 1),.png / .tres,CC0,Yes,Tile scale calibration for Rawat Kothi,1024x1024 / 2048x2048,Planned Phase 1
+weathered_deodar_wood_pbr,Texture - Environment,AmbientCG / Poly Haven (Planned Phase 1),.png / .tres,CC0,Yes,Warm interior varnish vs damp exterior bark,1024x1024 / 2048x2048,Planned Phase 1
+aipan_threshold_art,Texture - 2D/Decal,Internal / Cultural Consultant Reviewed,.png,Internal Original,Yes,Ensure traditional motif + separate fictional Devendra rekha layer,1024x1024,Planned Phase 2
+family_1986_photographs,Texture - 2D Prop,Internal AI Concept + GIMP/Krita Compositing,.png,Internal Original,Yes,Author clean base + toy-car swap variant,1024x1024,Planned Phase 2
+nagra_reel_recorder_3d,Model - Prop,Internal / CC0 Reference (Planned Phase 2),.glb,CC0 / Original,Yes,Separate rotating reel meshes & VU needle,<= 8k tris,Planned Phase 2
+character_rigged_npcs,Model - Character,Mixamo / Custom Blender (Planned Phase 3),.glb,Royalty-Free / Custom (Check Mixamo EULA per asset),Yes (Per Adobe Mixamo terms if custom/free),Dress in Kumaoni winter shawls/sweaters/sarees,<= 25k tris / LODs,Planned Phase 3
+hindustan_ambassador_car,Model - Prop,CC0 / Licensed Marketplace (Planned Phase 2-3),.glb,CC0 or Cleared Commercial,TBD at Acquisition,Interior dashboard & rain windshield pass for Day 1 opening,<= 20k tris,Planned Phase 2

@@ -1,0 +1,12 @@
+# Godot 4 generated caches
+.godot/
+*.import
+
+# Python caches & temp audio
+__pycache__/
+_tmp/
+*.pyc
+
+# Built executables
+builds/*.exe
+builds/*.pck
