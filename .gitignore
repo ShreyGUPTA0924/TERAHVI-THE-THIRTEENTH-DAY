@@ -1,12 +1,37 @@
-# Godot 4 generated caches
+# Godot 4 generated caches & editor metadata
 .godot/
 *.import
+.mono/
+export_presets.cfg.bak
+
+# Temporary & OS files
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
 
 # Python caches & temp audio
 __pycache__/
 _tmp/
 *.pyc
 
-# Built executables
+# Logs & crash dumps
+*.log
+*.dmp
+*.mdmp
+crash_*.txt
+
+# Built Windows exports & export templates
+builds/*.exe
+builds/*.pck
 builds/**/*.exe
 builds/**/*.pck
+*.exe
+*.pck
+*.tpz
+
+# Large local benchmark outputs
+benchmark_results/
+*.benchmark.json
