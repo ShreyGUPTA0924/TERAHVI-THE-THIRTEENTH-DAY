@@ -40,10 +40,13 @@ REQUIRED_FILES = [
     "docs/ASSET_REGISTER.csv",
     "docs/TECHNICAL_ARCHITECTURE.md",
     "docs/PERFORMANCE_TARGETS.md",
+    "docs/HARDWARE_COMPATIBILITY_MATRIX.md",
     "docs/PROJECT_RULES.md",
     "docs/PHASE_1_IMPLEMENTATION_PLAN.md",
     "docs/PHASE_0_COMPLETION_REPORT.md",
     "scenes/benchmarks/camera_poc.tscn",
+    "scenes/benchmarks/graphics_benchmark.tscn",
+    "scripts/benchmarks/graphics_benchmark_controller.gd",
     "scripts/player/player_bodycam.gd",
     "scripts/player/bodycam_optics.gdshader",
     "scripts/player/camcorder_overlay.gdshader",
@@ -56,6 +59,9 @@ def check_files() -> list[str]:
         p = ROOT / rel
         if not p.exists() or p.stat().st_size == 0:
             errors.append(f"Missing or empty required file: {rel}")
+    proj_text = (ROOT / "project.godot").read_text(encoding="utf-8")
+    if 'renderer/rendering_method="gl_compatibility"' not in proj_text:
+        errors.append("project.godot must lock gl_compatibility as the primary integrated-GPU baseline.")
     return errors
 
 

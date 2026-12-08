@@ -21,5 +21,6 @@
 - Interactables and world triggers emit typed signals (`clue_discovered(clue_id)`, `mirror_gaze_updated(seconds)`, `threshold_crossed(choice)`).
 - UI layers (`HouseLedgerUI`, `NagraUI`, `SubtitleOverlay`, `DehleezPrompt`) listen to `GameState` without embedding story logic inside 3D prop scripts.
 
-## 4. Renderer Policy (Pending Step 9 Benchmark)
-- `Compatibility` (OpenGL 3 / ANGLE) vs `Mobile` (Vulkan / D3D12) evaluated in `scenes/benchmarks/camera_poc.tscn` on Intel Iris Xe before locking Phase 1 rendering defaults.
+## 4. Renderer Policy (Locked Integrated-GPU Compatibility Baseline)
+- **Primary Baseline:** **`gl_compatibility`** (OpenGL 3.3 / ANGLE) is locked as the standard build rendering method in `project.godot` so ordinary Windows PCs with Intel UHD / Iris Xe and AMD integrated graphics launch reliably without requiring Vulkan drivers.
+- **Scalability Layer:** `LOW`, `MEDIUM`, and `HIGH` presets dynamically scale resolution factor, shadow casters, particle emission counts, mirror `SubViewport` sizing, and screen-space optics passes without altering gameplay readability.

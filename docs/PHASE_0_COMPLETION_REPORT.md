@@ -16,8 +16,9 @@ All **20 required files**, provisional AI voice samples, 4-stem Nagra audio proo
 - **Audio & Voice Pipelines:**
   - `tools/voice_pipeline/generate_voice_samples.py` -> 11 normalized `44.1kHz 16-bit WAV` samples + `assets/audio/voice_samples/voice_manifest.json`
   - `tools/audio_pipeline/build_nagra_poc.py` -> 4 frame-synced stems (`441,000` frames / `10.0s` each) + `nagra_poc_combined_preview.wav` + `waveform_peaks.json` in `assets/audio/nagra_poc/`
-- **Camera PoC & Validation:**
-  - `scenes/benchmarks/camera_poc.tscn`, `scripts/player/player_bodycam.gd`, `bodycam_optics.gdshader`, `camcorder_overlay.gdshader`, `mirror_reflection.gd`, `interactable_door.gd`, `inspectable_prop.gd`, `camera_poc_controller.gd`
+- **Camera PoC, Benchmark & Validation:**
+  - `scenes/benchmarks/camera_poc.tscn`, `scenes/benchmarks/graphics_benchmark.tscn`, `scripts/player/player_bodycam.gd`, `bodycam_optics.gdshader`, `camcorder_overlay.gdshader`, `mirror_reflection.gd`, `interactable_door.gd`, `inspectable_prop.gd`, `camera_poc_controller.gd`, `graphics_benchmark_controller.gd`
+  - `docs/HARDWARE_COMPATIBILITY_MATRIX.md`
   - `tests/validate_phase0.py`
 
 ---
@@ -40,17 +41,31 @@ All **20 required files**, provisional AI voice samples, 4-stem Nagra audio proo
 
 ---
 
-## 4. Camera Benchmark & Renderer Recommendation (Intel Iris Xe)
+## 4. Graphics Benchmark & Renderer Recommendation (Intel Iris Xe)
 
-Measured directly via Godot `4.7.2.stable.official` on `Intel(R) Iris(R) Xe Graphics` (`1280×720`, automated 3.0s traversal through `camera_poc.tscn` including `SubViewport` mirror reflection, shadow-casting lights, and screen-space optics shader):
+Measured directly via Godot `4.7.2.stable.official` on `Intel(R) Iris(R) Xe Graphics` (`17098.7 MB` available RAM reported by OS) across both the initial `camera_poc.tscn` and the full multi-material/shadow/fog/window/particle `graphics_benchmark.tscn`:
 
-| Renderer Backend | Driver / API Reported | Frames / Time | Measured Avg FPS | Avg Frame Time | Errors |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **`gl_compatibility`** | OpenGL API 3.3.0 | 350 / 3.005s | **116.47 FPS** | **8.33 ms** | **0** |
-| **`mobile`** | Vulkan 1.3.205 (Forward Mobile) | 351 / 3.005s | **116.82 FPS** | **8.30 ms** | **0** *(after layer fix)* |
+### A. Initial Bodycam PoC (`camera_poc.tscn`, 1280×720, 3.0s)
+| Renderer Backend | Frames / Time | Avg FPS | Avg Frame Time | Errors |
+| :--- | :---: | :---: | :---: | :---: |
+| **`gl_compatibility`** (OpenGL 3.3) | 350 / 3.005s | **116.47 FPS** | **8.33 ms** | **0** |
+| **`mobile`** (Vulkan 1.3) | 351 / 3.005s | **116.82 FPS** | **8.30 ms** | **0** *(after mirror layer isolation)* |
 
-- **Critical Benchmark Finding:** During initial `mobile` testing, `MirrorCamera3D` shared visual layer visibility with `MirrorMesh`, causing a Vulkan framebuffer-attachment feedback error every frame (`Attempted to use the same texture in framebuffer attachment and a uniform`). Isolating `MirrorMesh` to Layer 3 (`layers = 4`) and excluding it from `MirrorCamera3D.cull_mask` (`1048571`) eliminated the error completely.
-- **Renderer Recommendation:** Adopt **`Forward Mobile` (`mobile`)** for Phase 1+ development because it provides cleaner PBR speculars, `LightmapGI` support, and sharper shadows for wet Kumaoni stone on **Intel Iris Xe** and GTX 1050 Ti-class GPUs—while keeping shader syntax (`bodycam_optics.gdshader`) compatible with **`Compatibility` (`gl_compatibility`)** as a fallback preset for older non-Vulkan laptops.
+### B. Full Graphics Benchmark (`graphics_benchmark.tscn`, 4.5s traversal)
+Includes furnished dining room, 7 PBR/glass/cloth materials, 5 light sources, shadowed corridor pillars, transparent windows, fog, indoor dust + outdoor drizzle `CPUParticles3D`, live `SubViewport` mirror, and 15+ nearby props:
+
+| Renderer & Preset | Load Time | Avg FPS | Min FPS | Avg / P95 / Max ms | Draw Calls / Prims | Static RAM | Godot VRAM |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`gl_compatibility` — 720p LOW** (`0.85` scale) | `3.13 ms` | **116.75 FPS** | **64.74 FPS** | `8.56 / 9.72 / 15.45 ms` | `64` / `7,612` | `37.39 MB` | `58.32 MB` |
+| **`gl_compatibility` — 1080p MEDIUM** | `3.19 ms` | **113.66 FPS** | **61.79 FPS** | `8.80 / 11.11 / 16.19 ms` | `307` / `41,500` | `37.65 MB` | `67.36 MB` |
+| **`gl_compatibility` — 1080p HIGH** | `2.93 ms` | **106.46 FPS** | **60.60 FPS** | `9.39 / 10.42 / 16.50 ms` | `488` / `65,630` | `38.09 MB` | `71.90 MB` |
+| **`mobile` (Vulkan) — 1080p MEDIUM** | `10.91 ms` | **119.27 FPS** | **79.33 FPS** | `8.38 / 10.42 / 12.61 ms` | `60` / `41,582` | `45.87 MB` | `173.65 MB` |
+
+- **Critical Findings:**
+  1. `gl_compatibility` used **~61% less Godot-reported VRAM** (`67.36 MB` vs `173.65 MB`) and loaded faster (`3.19 ms` vs `10.91 ms`) than `mobile` at `1080p MEDIUM` while exceeding 110 FPS average.
+  2. Reducing real-time shadow casters in `LOW` dropped draw calls from `488` (`HIGH`) to `64` (**87% reduction**), giving strong headroom for Intel UHD 620-class minimum hardware.
+  3. Isolating `MirrorMesh` to visual layer 3 (`layers = 4`) and excluding it from `MirrorCamera3D.cull_mask` (`1048571`) prevents recursive framebuffer attachment errors across backends.
+- **Locked Renderer Recommendation:** Lock **`gl_compatibility` (OpenGL 3.3 / ANGLE)** in `project.godot` as the primary compatibility baseline so ordinary Windows PCs with Intel UHD, Intel Iris Xe, and AMD integrated graphics launch reliably without requiring Vulkan 1.3. See `docs/HARDWARE_COMPATIBILITY_MATRIX.md`.
 
 ---
 

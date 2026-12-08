@@ -18,7 +18,7 @@
   - Physical interaction animations (hand reach for doors, drawers, light switches, telephone receiver, Nagra buttons).
   - Handheld **2003 Camcorder** equip/lower animation + MiniDV HUD + optional IR Night Vision toggle.
 - Implement **Main Menu & Pause/Settings Menu**:
-  - Camera Sway `(0–100%)`, Lens Distortion `(0–100%)`, FOV `(75°–95°)`, Motion Blur `(Off/Low)`, Mouse Sensitivity, Invert Y, Subtitles Toggle & Size, Graphics Quality (`Low 720p Iris Xe` / `Medium 1080p`).
+  - Camera Sway `(0–100%)`, Lens Distortion `(0–100%)`, FOV `(75°–95°)`, Motion Blur `(Off/Low)`, Mouse Sensitivity, Invert Y, Subtitles Toggle & Size, Graphics Presets (`LOW 720p Integrated` / `MEDIUM 1080p` / `HIGH`), plus Resolution Scale, Shadow Quality, Fog, and Particle toggles under the `gl_compatibility` baseline (`HARDWARE_COMPATIBILITY_MATRIX.md`).
 
 ### Task 1.3 — Rawat Kothi 3D Greybox-to-Textured Shell (`scenes/locations/rawat_kothi.tscn`)
 - Build accurate, scale-checked architectural layout of **Rawat Kothi** (2 floors + courtyard + sealed lower passage):

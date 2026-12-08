@@ -13,7 +13,7 @@ config_version=5
 config/name="TERAHVI: The Thirteenth Day"
 config/description="First-person Indian psychological horror set in Kumaon, Uttarakhand (Nov 2003)."
 run/main_scene="res://scenes/benchmarks/camera_poc.tscn"
-config/features=PackedStringArray("4.7", "Mobile")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon=""
 
 [audio]
@@ -87,6 +87,6 @@ toggle_comfort_menu={
 
 [rendering]
 
-renderer/rendering_method="mobile"
-renderer/rendering_method.mobile="mobile"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_s3tc_bptc=true
