@@ -40,13 +40,13 @@ func build_kothi(player_cam: Camera3D, hud_target: Node) -> Dictionary:
 
 	# 2. Ground Floor Slab (Y=0) & Entrance Porch Steps (Zone 1)
 	_add_box(Vector3(0, -0.05, 0.0), Vector3(19.6, 0.12, 11.4), mat_floor, true, false)
-	_add_box(Vector3(0, 0.0, 7.0), Vector3(5.2, 0.16, 3.4), mat_stone, true, false)
-	_add_box(Vector3(0, -0.06, 9.0), Vector3(3.4, 0.10, 0.7), mat_stone, true, false)
+	_add_box(Vector3(0, -0.04, 7.2), Vector3(5.2, 0.12, 3.4), mat_stone, true, false)
+	_add_box(Vector3(0, -0.09, 9.2), Vector3(3.4, 0.10, 0.7), mat_stone, true, false)
 
 	# Dehleez wooden threshold beam & Aipan mat (Zone 1)
-	_add_box(Vector3(0, 0.05, 5.4), Vector3(1.5, 0.10, 0.26), mat_wood, true, false)
+	_add_box(Vector3(0, 0.055, 5.4), Vector3(1.5, 0.09, 0.26), mat_wood, true, false)
 	var aipan_mat: StandardMaterial3D = mats.get_prop_tex("aipan", "res://assets/textures/props/aipan_traditional.png", 0.85)
-	_add_box(Vector3(0, 0.015, 4.85), Vector3(1.3, 0.01, 0.65), aipan_mat, false, false)
+	_add_box(Vector3(0, 0.018, 4.85), Vector3(1.3, 0.01, 0.65), aipan_mat, false, false)
 	_add_interactable(Vector3(0, 0.15, 5.35), Vector3(1.4, 0.4, 0.45), mat_wood, "[E] Examine the Dehleez", "Dehleez Threshold", "", "", "", "dehleez", NodePath(), false)
 	# Shoes neatly outside entrance
 	_add_box(Vector3(-1.1, 0.06, 6.0), Vector3(0.12, 0.10, 0.26), mat_dark, false, false)
@@ -126,8 +126,8 @@ func build_kothi(player_cam: Camera3D, hud_target: Node) -> Dictionary:
 	# 5. Upper Floor Slabs (Y=3.2) leaving Aangan Center Open Sky
 	_add_box(Vector3(-6.9, 3.15, -0.1), Vector3(5.4, 0.16, 11.0), mat_wood, true, false) # West Wing Floor
 	_add_box(Vector3(6.9, 3.15, -0.1), Vector3(5.4, 0.16, 11.0), mat_wood, true, false)  # East Wing Floor
-	_add_box(Vector3(-1.4, 3.15, -3.7), Vector3(5.6, 0.16, 3.8), mat_wood, true, false) # North Landing West+Center
-	_add_box(Vector3(3.0, 3.15, -5.15), Vector3(2.4, 0.16, 0.9), mat_wood, true, false) # Stair Top Landing
+	_add_box(Vector3(-1.0, 3.15, -3.7), Vector3(6.4, 0.16, 3.8), mat_wood, true, false) # North Landing West+Center
+	_add_box(Vector3(3.2, 3.15, -5.15), Vector3(2.0, 0.16, 0.9), mat_wood, true, false) # Stair Top Landing
 	# Courtyard Gallery Balconies (1.1m wide around Aangan)
 	_add_box(Vector3(-3.65, 3.15, 1.8), Vector3(1.1, 0.16, 7.2), mat_wood, true, false)
 	_add_box(Vector3(3.65, 3.15, 1.8), Vector3(1.1, 0.16, 7.2), mat_wood, true, false)
@@ -136,7 +136,7 @@ func build_kothi(player_cam: Camera3D, hud_target: Node) -> Dictionary:
 	_add_box(Vector3(-3.12, 3.65, 1.8), Vector3(0.08, 0.9, 7.2), mat_wood, true, false)
 	_add_box(Vector3(3.12, 3.65, 1.8), Vector3(0.08, 0.9, 7.2), mat_wood, true, false)
 	_add_box(Vector3(0.0, 3.65, 4.32), Vector3(6.2, 0.9, 0.08), mat_wood, true, false)
-	_add_box(Vector3(0.0, 3.65, -1.82), Vector3(5.8, 0.9, 0.08), mat_wood, true, false)
+	_add_box(Vector3(-0.45, 3.65, -1.82), Vector3(5.3, 0.9, 0.08), mat_wood, true, false)
 	for px in [-3.12, 3.12]:
 		for pz in [-1.8, 1.2, 4.3]:
 			_add_box(Vector3(px, 1.6, pz), Vector3(0.18, 3.2, 0.18), mat_wood, true, false)
@@ -288,10 +288,10 @@ func _populate_puja_and_mirror(mat_wood: Material, mat_brass: Material, mat_clot
 	_add_cyl(Vector3(0.1, 0.52, -4.85), 0.05, 0.04, 0.08, mat_brass, false)
 	_add_omni(Vector3(-0.3, 1.0, -4.7), Color(1.0, 0.66, 0.32), 0.75, 4.2, false)
 
-	# Synchronized Mirror Prototype in Corridor Alcove (Zone 6/8 adjacent: X=-2.8, Z=-5.42)
+	# Synchronized Mirror Prototype in Corridor Alcove (Zone 6/8 adjacent: X=-2.8, Z=-5.405)
 	var mirror_rig := Node3D.new()
 	mirror_rig.name = "CorridorMirrorRig"
-	mirror_rig.position = Vector3(-2.8, 1.42, -5.42)
+	mirror_rig.position = Vector3(-2.8, 1.42, -5.405)
 	mirror_rig.set_script(load("res://scripts/benchmarks/mirror_reflection.gd"))
 	mirror_rig.start_active = false
 
@@ -316,8 +316,8 @@ func _populate_puja_and_mirror(mat_wood: Material, mat_brass: Material, mat_clot
 	mirror_rig.player_camera = _player_cam
 
 	# Wooden mirror frame + partially draped white cotton mourning cloth (so reflection prototype stays testable!)
-	_add_box(Vector3(-2.8, 1.42, -5.44), Vector3(1.06, 1.66, 0.05), mat_wood, false, false)
-	_add_interactable(Vector3(-2.8, 1.98, -5.38), Vector3(1.02, 0.55, 0.04), mat_cloth, "[E] Examine Mourning Cloth", "Covered Mirror", "White cloth draped across the upper half of the mirror.", "", "", "mirror", NodePath(), false)
+	_add_box(Vector3(-2.8, 1.42, -5.43), Vector3(1.06, 1.66, 0.04), mat_wood, false, false)
+	_add_interactable(Vector3(-2.8, 1.98, -5.37), Vector3(1.02, 0.55, 0.03), mat_cloth, "[E] Examine Mourning Cloth", "Covered Mirror", "White cloth draped across the upper half of the mirror.", "", "", "mirror", NodePath(), false)
 	return mirror_rig
 
 
@@ -333,8 +333,9 @@ func _populate_protagonist_bedroom(mat_wood: Material, mat_blanket: Material, ma
 
 func _populate_devendra_study(mat_wood: Material, mat_dark: Material, mat_brass: Material) -> OmniLight3D:
 	# Upper East Wing (Y=3.2): Zone 9
-	# Heavy writing desk + chair
+	# Heavy writing desk + interactive sliding drawer + chair
 	_add_box(Vector3(7.4, 3.58, 1.6), Vector3(1.6, 0.76, 0.85), mat_wood, true, false)
+	_add_drawer(Vector3(6.62, 3.74, 1.6), Vector3(0.46, 0.16, 0.56), mat_wood, mat_brass)
 	_add_box(Vector3(6.2, 3.45, 1.6), Vector3(0.5, 0.5, 0.5), mat_wood, true, false)
 	# Nagra IV-S Tape Recorder on desk (interactive!)
 	_add_interactable(Vector3(7.35, 4.03, 1.45), Vector3(0.42, 0.14, 0.34), mat_dark, "[E] Operate Nagra IV-S Recorder", "Nagra IV-S Recorder", "", "", "", "nagra", NodePath(), false)
@@ -541,3 +542,32 @@ func _add_omni(pos: Vector3, col: Color, energy: float, range_m: float, shadow: 
 	l.shadow_enabled = shadow and (SettingsManager.shadow_quality >= 1)
 	add_child(l)
 	return l
+
+
+func _add_drawer(pos: Vector3, size: Vector3, mat_wood: Material, mat_handle: Material) -> void:
+	var body := StaticBody3D.new()
+	body.name = "StudyDeskDrawer"
+	body.position = pos
+	body.set_script(load("res://scripts/interaction/kothi_drawer.gd"))
+	add_child(body)
+
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	mi.mesh = bm
+	mi.material_override = mat_wood
+	body.add_child(mi)
+
+	var knob := MeshInstance3D.new()
+	knob.position = Vector3(-size.x * 0.5 - 0.02, 0, 0)
+	var km := BoxMesh.new()
+	km.size = Vector3(0.03, 0.04, 0.08)
+	knob.mesh = km
+	knob.material_override = mat_handle
+	body.add_child(knob)
+
+	var cs := CollisionShape3D.new()
+	var bs := BoxShape3D.new()
+	bs.size = size + Vector3(0.04, 0.02, 0.02)
+	cs.shape = bs
+	body.add_child(cs)

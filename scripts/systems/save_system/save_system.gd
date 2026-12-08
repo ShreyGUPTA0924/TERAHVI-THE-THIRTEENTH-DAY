@@ -46,10 +46,10 @@ func get_slot_summary(slot_id: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {"exists": false}
 	var raw := FileAccess.get_file_as_string(path)
-	var parsed = JSON.parse_string(raw)
-	if not (parsed is Dictionary):
+	var j := JSON.new()
+	if j.parse(raw) != OK or not (j.data is Dictionary):
 		return {"exists": true, "corrupted": true}
-	var d: Dictionary = parsed
+	var d: Dictionary = j.data
 	if int(d.get("schema_version", -1)) != SAVE_SCHEMA_VERSION:
 		return {"exists": true, "incompatible": true}
 	var gs: Dictionary = d.get("game_state", {})
@@ -97,11 +97,11 @@ func load_game(slot_id: String) -> bool:
 		save_error.emit("Save slot does not exist.")
 		return false
 	var raw := FileAccess.get_file_as_string(path)
-	var parsed = JSON.parse_string(raw)
-	if not (parsed is Dictionary):
+	var j := JSON.new()
+	if j.parse(raw) != OK or not (j.data is Dictionary):
 		save_error.emit("Corrupted save file (invalid JSON).")
 		return false
-	var d: Dictionary = parsed
+	var d: Dictionary = j.data
 	if int(d.get("schema_version", -1)) != SAVE_SCHEMA_VERSION:
 		save_error.emit("Incompatible save schema version.")
 		return false

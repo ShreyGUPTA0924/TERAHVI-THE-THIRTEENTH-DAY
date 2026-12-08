@@ -8,5 +8,5 @@ _tmp/
 *.pyc
 
 # Built executables
-builds/*.exe
-builds/*.pck
+builds/**/*.exe
+builds/**/*.pck
